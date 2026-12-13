@@ -7,7 +7,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import Settings
+from app import models  # noqa: F401  (imported so its tables register on Base.metadata)
 from app.database import Base, build_session_factory
+from app.routers import auth, events
 
 
 def create_app(
@@ -35,6 +37,9 @@ def create_app(
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    app.include_router(auth.router)
+    app.include_router(events.router)
 
     @app.get("/api/health")
     def health() -> dict:

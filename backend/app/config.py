@@ -10,7 +10,7 @@ def _split_emails(raw: str) -> set[str]:
 @dataclass(frozen=True)
 class Settings:
     database_url: str = "sqlite:///./app.db"
-    jwt_secret: str = "change-me-in-production"
+    jwt_secret: str = "dev-only-secret-change-me-in-production-please"
     jwt_algorithm: str = "HS256"
     token_expiry_minutes: int = 60 * 24
     admin_emails: frozenset[str] = field(default_factory=frozenset)
