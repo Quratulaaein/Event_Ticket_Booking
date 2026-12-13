@@ -1,5 +1,11 @@
-"""Request and response schemas (Pydantic v2)."""
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+"""Request and response schemas (Pydantic v2).
+
+Validation lives here so routers and services can trust their input.
+"""
+from datetime import datetime
+from enum import Enum
+
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
 EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 
@@ -41,8 +47,6 @@ class TokenResponse(BaseModel):
 
 
 # ---------------------------------------------------------------- events
-from datetime import datetime  # noqa: E402
-from enum import Enum  # noqa: E402
 
 
 class Category(str, Enum):
@@ -108,7 +112,6 @@ class EventSearch(BaseModel):
 
 
 # ---------------------------------------------------------------- bookings
-from pydantic import StrictInt  # noqa: E402
 
 
 class BookingRequest(BaseModel):
