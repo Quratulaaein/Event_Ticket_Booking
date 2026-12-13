@@ -19,6 +19,7 @@ SAMPLE_EVENTS = [
     ("THR-HAM-03", "Hamlet – Prithvi Players", "Prithvi Theatre, Mumbai", "theatre", 4, 650, 120),
     ("COM-ZAK-11", "Zakir Khan: Papa Yaar", "Siri Fort Auditorium, Delhi", "comedy", 18, 999, 3),
     ("WRK-REA-02", "Hands-on React Workshop", "91springboard, Noida", "workshop", 2, 0, 40),
+    ("SPT-IPL-FIN", "IPL Final Screening", "PVR Select City Walk, Delhi", "sports", 15, 350, 0),  # sold out
 ]
 
 
