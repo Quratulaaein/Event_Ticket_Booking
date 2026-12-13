@@ -105,3 +105,27 @@ class EventSearch(BaseModel):
     date_to: datetime | None = None
     min_price: float | None = Field(default=None, ge=0)
     max_price: float | None = Field(default=None, ge=0)
+
+
+# ---------------------------------------------------------------- bookings
+from pydantic import StrictInt  # noqa: E402
+
+
+class BookingRequest(BaseModel):
+    # StrictInt rejects 1.5, "2" and true, so only whole numbers get through.
+    tickets: StrictInt = Field(ge=1, description="Number of tickets, a whole number of at least 1")
+
+
+class AddSeatsRequest(BaseModel):
+    seats: StrictInt = Field(ge=1, description="Seats to add, a whole number of at least 1")
+
+
+class BookingOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    tickets: int
+    total_price: float
+    booked_at: datetime
+    status: str
+    event: EventOut

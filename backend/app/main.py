@@ -11,7 +11,7 @@ from app.config import Settings
 from app import models  # noqa: F401  (imported so its tables register on Base.metadata)
 from app.database import Base, build_session_factory
 from app.errors import DomainError
-from app.routers import auth, events
+from app.routers import auth, bookings, events
 
 
 def create_app(
@@ -46,6 +46,7 @@ def create_app(
 
     app.include_router(auth.router)
     app.include_router(events.router)
+    app.include_router(bookings.router)
 
     @app.get("/api/health")
     def health() -> dict:
