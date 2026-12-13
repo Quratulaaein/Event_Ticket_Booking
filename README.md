@@ -164,4 +164,8 @@ The commit history follows **Red → Green → Refactor**: each feature starts w
 Every commit where AI helped has a `Co-authored-by: Claude <noreply@anthropic.com>` trailer. The full, unedited chat is in [`prompts/`](prompts/).
 
 ### Reflection
-Working with an AI assistant let me get a complete, tested full-stack app done in one evening, which would not have been possible by hand in that time. The most useful part was writing the business rules as tests first: it made it easy to check that the generated code actually did what the kata asks, rather than trusting it. The risk is that it is easy to accept code without understanding it, so I went through the services, the validation and the tests to make sure I can explain every decision in the interview. Next time I would write more of the tests myself first and use AI mainly for boilerplate and review.
+I'll be honest: Claude wrote most of the code in this repo. What I brought was the direction. I read the kata, chose the GitHub route, agreed on FastAPI and React with Claude, and kept the whole build test-first, so every feature started as a failing test written from the business rules. That mattered to me, because tests are how I can trust code I didn't type line by line, and the red commits show exactly what each step was meant to do.
+
+What I'm taking away is how much the small details matter. The simple way to book seats passes the happy-path tests and still oversells when two people book at the same time, so booking is done with one conditional update in the database. I also ran the whole app myself, sorted out git and GitHub sign-in across two accounts, and took the screenshots, which is where most of my own snags were.
+
+Next time I'd write more of the tests myself before bringing AI in, and use it more as a reviewer than a builder. Before the interview I'm going through the services and tests so I can explain every decision in my own words.
