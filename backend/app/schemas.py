@@ -38,3 +38,70 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserOut
+
+
+# ---------------------------------------------------------------- events
+from datetime import datetime  # noqa: E402
+from enum import Enum  # noqa: E402
+
+
+class Category(str, Enum):
+    concert = "concert"
+    conference = "conference"
+    sports = "sports"
+    theatre = "theatre"
+    comedy = "comedy"
+    workshop = "workshop"
+
+
+class EventCreate(BaseModel):
+    event_code: str = Field(min_length=1, max_length=50)
+    name: str = Field(min_length=1, max_length=200)
+    venue: str = Field(min_length=1, max_length=200)
+    category: Category
+    date_time: datetime
+    ticket_price: float = Field(ge=0)
+    seats_available: int = Field(ge=0)
+
+    @field_validator("event_code", "name", "venue")
+    @classmethod
+    def strip_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("must not be blank")
+        return value
+
+
+class EventUpdate(BaseModel):
+    """Every field is optional so admins can change just what they need."""
+
+    event_code: str | None = Field(default=None, min_length=1, max_length=50)
+    name: str | None = Field(default=None, min_length=1, max_length=200)
+    venue: str | None = Field(default=None, min_length=1, max_length=200)
+    category: Category | None = None
+    date_time: datetime | None = None
+    ticket_price: float | None = Field(default=None, ge=0)
+    seats_available: int | None = Field(default=None, ge=0)
+
+
+class EventOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    event_code: str
+    name: str
+    venue: str
+    category: str
+    date_time: datetime
+    ticket_price: float
+    seats_available: int
+
+
+class EventSearch(BaseModel):
+    name: str | None = None
+    venue: str | None = None
+    category: Category | None = None
+    date_from: datetime | None = None
+    date_to: datetime | None = None
+    min_price: float | None = Field(default=None, ge=0)
+    max_price: float | None = Field(default=None, ge=0)

@@ -3,12 +3,14 @@
 `create_app` wires settings, the database and the routers together so tests
 can build a fully isolated app (own database, own secret) per test.
 """
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import Settings
 from app import models  # noqa: F401  (imported so its tables register on Base.metadata)
 from app.database import Base, build_session_factory
+from app.errors import DomainError
 from app.routers import auth, events
 
 
@@ -37,6 +39,10 @@ def create_app(
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @app.exception_handler(DomainError)
+    def handle_domain_error(_: Request, error: DomainError) -> JSONResponse:
+        return JSONResponse(status_code=error.status_code, content={"detail": error.message})
 
     app.include_router(auth.router)
     app.include_router(events.router)
