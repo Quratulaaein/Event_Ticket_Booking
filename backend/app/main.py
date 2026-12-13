@@ -3,6 +3,8 @@
 `create_app` wires settings, the database and the routers together so tests
 can build a fully isolated app (own database, own secret) per test.
 """
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -29,7 +31,14 @@ def create_app(
     session_factory = build_session_factory(settings.database_url)
     Base.metadata.create_all(bind=session_factory.kw["bind"])
 
-    app = FastAPI(title="Event Ticket Booking API", version="1.0.0")
+    engine = session_factory.kw["bind"]
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        yield
+        engine.dispose()  # close pooled connections when the app shuts down
+
+    app = FastAPI(title="Event Ticket Booking API", version="1.0.0", lifespan=lifespan)
     app.state.settings = settings
     app.state.session_factory = session_factory
 
